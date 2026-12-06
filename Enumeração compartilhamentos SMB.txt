@@ -1,0 +1,6 @@
+Agora vamos verificar quais compartilhamentos estão visíveis sem autenticação: usei o comando: smbclient -L //192.168.56.101 -N na screenshot Enumerar compartilhamentos SMB
+
+smbclient	Cliente para acessar serviços SMB
+-L	Lista compartilhamentos disponíveis
+//IP	Define o servidor SMB
+-N	Tenta conexão sem solicitar senha

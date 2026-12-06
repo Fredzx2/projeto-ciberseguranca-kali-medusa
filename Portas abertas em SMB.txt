@@ -1,0 +1,14 @@
+SMB significa Server Message Block.
+
+É um protocolo utilizado para compartilhar recursos em redes, como:
+- Arquivos e pastas.
+- Impressoras.
+- Recursos de rede.
+- Acesso a compartilhamentos.
+
+As portas mais comuns são:
+Porta	Utilização
+139/TCP	SMB sobre NetBIOS
+445/TCP	SMB diretamente sobre TCP
+
+na screenshot SMB eu verifico se as portas estão abertas e ele me retorna que as duas portas estão abertas e com a versão Samba smbd 3.X - 4.X

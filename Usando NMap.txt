@@ -1,0 +1,19 @@
+No comando nmap q é uma ferramenta de reconhecimento da segunda screenshot temos: -sV q identifica versões dos serviços no Metasploitable, -p verifica se as portas estão abertas nesse caso as portas (21,22,80,445,139) e por ultimo o ip da maquina q sera acessada
+
+Porta	Serviço
+21	FTP
+22	SSH
+80	HTTP
+139	NetBIOS
+445	SMB
+
+PORT: número da porta e protocolo utilizado.
+STATE: estado da porta, como aberta ou fechada.
+SERVICE: serviço associado à porta.
+VERSION: versão do software identificada pelo Nmap.
+
+estado Open significa q esta aceitando conexões nessa porta, service significa o serviço associado aquela porta e versão é a versão atual q esta sendo usada no serviço
+
+usei também o comando: nmap -sV -oN reconhecimento.txt 192.168.56.101  o comando -oN serve pra escrever os resultados do comando de reconhecimento num arquivo do tipo txt (texto), arquivo esta disponível no GitHub como reconhecimento.txt
+
+O reconhecimento inicial é uma etapa fundamental em um teste de segurança, pois permite compreender a superfície de exposição do sistema e direcionar análises posteriores para os serviços identificados

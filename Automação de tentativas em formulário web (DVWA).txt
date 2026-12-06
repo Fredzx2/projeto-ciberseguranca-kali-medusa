@@ -1,0 +1,44 @@
+Nas tentativas em formulário web tem a screenshot do Site DVWA aberto, pra acessar usei: http://192.168.56.101/dvwa/ e outra screenshot do Site DVWA com a tentativa de login sem sucesso do usuário fred com senha fred123
+
+O formulário de autenticação foi analisado por meio de requisições HTTP, observando os parâmetros enviados, os cookies de sessão e as respostas do servidor.
+
+http://: conexão sem criptografia;
+192.168.56.101: IP onde está o site;
+/dvwa/: pasta onde o DVWA está instalado;
+login.php: página responsável pelo login.
+
+A mensagem “Login failed” indica que a última tentativa de autenticação não foi aceita.
+
+os códigos (status) e os significados:
+
+302  POST  192.168.56.101  login.php
+302: o servidor respondeu com um redirecionamento;
+POST: o navegador enviou dados ao servidor;
+192.168.56.101: máquina que recebeu a requisição;
+login.php: arquivo que processou o formulário.
+Essa é a tentativa de login. Os dados dos campos foram enviados ao servidor por POST. O código 302 indica que o servidor mandou o navegador seguir para outro endereço, geralmente a própria página de login após uma tentativa falha.
+
+200  GET  192.168.56.101  login.php
+GET: o navegador pediu uma página;
+login.php: página de login foi carregada novamente.
+
+200  GET  192.168.56.101  login.css
+O navegador carregou com sucesso o arquivo CSS responsável pela aparência da página.
+CSS: define cores, tamanho dos campos, posição dos elementos e estilo visual;
+200: arquivo encontrado e entregue corretamente.
+
+200  GET  192.168.56.101  login_logo.png
+O navegador carregou corretamente a imagem do logo do DVWA.
+PNG: arquivo de imagem;
+cached: veio do cache do navegador, então não precisou ser baixado novamente do servidor.
+
+404  GET  192.168.56.101  favicon.ico
+O navegador tentou buscar o pequeno ícone da aba, chamado favicon.ico, mas o servidor respondeu:
+404 Not Found
+
+Medidas de proteção:
+Limitação de tentativas de autenticação.
+Autenticação multifator.
+Proteção contra CSRF.
+Monitoramento de tentativas malsucedidas.
+CAPTCHA quando apropriado.

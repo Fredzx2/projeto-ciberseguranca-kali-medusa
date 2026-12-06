@@ -1,0 +1,8 @@
+Um método simples de mitigação é usar senhas mais complexas e senhas que não são comuns, senhas grandes e com caracteres diferentes
+
+Outras medidas de proteção:
+Limitação de tentativas de autenticação.
+Autenticação multifator.
+Proteção contra CSRF.
+Monitoramento de tentativas malsucedidas.
+CAPTCHA quando apropriado.

@@ -1,0 +1,12 @@
+aqui nessa screenshot (Ataque de força bruta em FTP) realizamos um ataque de força bruta no serviço FTP (porta 21) usando a ferramenta do Kali Linux Medusa, testando a resistência da autenticação FTP a tentativas de senhas pra identificar uma credencial valida
+
+usamos wordlist q contem usuários e senhas q vao ser testadas no Medusa, pass.txt (senhas que serão testadas) e users.txt (usuários q serão testados)
+
+medusa (serviço) -h (ip que sera atacado) -U (local do arquivo com os usuários que serão testados) -P (local do arquivo com as senhas que serão testados) -M ftp (seleciona o modulo que sera usado) -t (utiliza uma tentativa concorrente por vez) -f (interrompe o teste após encontrar credenciais válidas no host) -O (salva os resultados no arquivo ftp-medusa.txt)
+
+na screenshot a Medusa falhou as combinações ate achar: 
+ACCOUNT FOUND:
+Host: 192.168.56.101
+User: msfadmin
+Password: msfadmin
+[SUCCESS]

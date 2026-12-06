@@ -1,0 +1,9 @@
+Nas screenshots Enum de usuarios1, 2, 3, 4 e 5 eu uso comando pra enumerar os usuários: enum4linux -U 192.168.56.101
+
+O parâmetro -U solicita informações sobre usuários.
+
+A enumeração pode revelar:
+- Nomes de contas.
+- Informações sobre usuários.
+- Possíveis configurações de exposição.
+- Se o servidor permite consultas sem autenticação.

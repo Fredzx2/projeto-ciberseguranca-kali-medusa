@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35953209/README.md)
 # 🔐 Ataques de Força Bruta com Kali Linux e Medusa
 
 Projeto prático desenvolvido como parte do desafio de código da **DIO**, com o objetivo de simular cenários de ataque de força bruta em um ambiente controlado e vulnerável, utilizando o **Kali Linux** e a ferramenta **Medusa**. O foco é compreender como esses ataques funcionam, documentar o processo técnico e propor medidas de mitigação.
