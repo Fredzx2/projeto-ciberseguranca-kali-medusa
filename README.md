@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35953671/README.md)
 # 🔐 Ataques de Força Bruta com Kali Linux e Medusa
 
 Projeto prático desenvolvido como parte do desafio de código da **DIO**, com o objetivo de simular cenários de ataque de força bruta em um ambiente controlado e vulnerável, utilizando o **Kali Linux** e a ferramenta **Medusa**. O foco é compreender como esses ataques funcionam, documentar o processo técnico e propor medidas de mitigação.
@@ -45,7 +46,7 @@ ping -c 3 192.168.56.101
 
 A resposta confirmou que a comunicação entre as duas máquinas estava funcionando corretamente.
 
-![Ambiente com Kali Linux e Metasploitable rodando e conectados](./images/Screenshot_com_tudo_funcionando_e_conectado.png)
+![Ambiente com Kali Linux e Metasploitable rodando e conectados](./images/Screenshot%20com%20tudo%20funcionando%20e%20conectado.png)
 
 ---
 
@@ -58,7 +59,7 @@ nmap -sV -oN reconhecimento.txt 192.168.56.101
 ```
 
 - `-sV`: identifica a versão dos serviços em execução;
-- `-oN reconhecimento.txt`: salva o resultado em um arquivo de texto ([`reconhecimento.txt`](./reconhecimento.txt));
+- `-oN reconhecimento.txt`: salva o resultado em um arquivo de texto ([`reconhecimento.txt`](./Results/reconhecimento.txt));
 - `192.168.56.101`: IP da máquina alvo.
 
 Também foi feita uma varredura direcionada apenas às portas de interesse para este projeto:
@@ -81,9 +82,9 @@ Campos retornados pelo Nmap:
 - **SERVICE**: serviço associado;
 - **VERSION**: versão do software identificado.
 
-O resultado completo (porta `open` = aceitando conexões) está disponível em [`reconhecimento.txt`](./reconhecimento.txt), revelando diversos serviços vulneráveis típicos do Metasploitable 2 (FTP, Telnet, SMB, RPC, MySQL, entre outros).
+O resultado completo (porta `open` = aceitando conexões) está disponível em [`reconhecimento.txt`](./Results/reconhecimento.txt), revelando diversos serviços vulneráveis típicos do Metasploitable 2 (FTP, Telnet, SMB, RPC, MySQL, entre outros).
 
-![Resultado do Nmap nas portas 21, 22, 80, 139 e 445](./images/Usando_o_Nmap_no_Kali_Linux.png)
+![Resultado do Nmap nas portas 21, 22, 80, 139 e 445](./images/Usando%20o%20Nmap%20no%20Kali%20Linux.png)
 
 ---
 
@@ -100,7 +101,7 @@ O resultado completo (porta `open` = aceitando conexões) está disponível em [
 
 A varredura confirmou as duas portas abertas, rodando **Samba smbd 3.X - 4.X**.
 
-![Portas 139 e 445 abertas no SMB](./images/Portas_abertas_no_SMB.png)
+![Portas 139 e 445 abertas no SMB](./images/Portas%20abertas%20no%20SMB.png)
 
 ### Compartilhamentos visíveis
 
@@ -115,7 +116,7 @@ smbclient -L //192.168.56.101 -N
 - `//IP`: define o servidor SMB alvo;
 - `-N`: tenta a conexão sem solicitar senha (null session).
 
-![Compartilhamentos SMB listados via smbclient](./images/Enumerar_compartilhamentos_SMB.png)
+![Compartilhamentos SMB listados via smbclient](./images/Enumerar%20compartilhamentos%20SMB.png)
 
 ### Enumeração de usuários
 
@@ -127,11 +128,11 @@ enum4linux -U 192.168.56.101
 
 Esse tipo de enumeração pode revelar nomes de contas, informações de usuários, possíveis configurações de exposição e se o servidor permite consultas sem autenticação — um indício claro de má configuração de segurança.
 
-![Enumeração de usuários via enum4linux - parte 1](./images/Enum_de_usuarios1.png)
-![Enumeração de usuários via enum4linux - parte 2](./images/Enum_de_usuarios2.png)
-![Enumeração de usuários via enum4linux - parte 3](./images/Enum_de_usuarios3.png)
-![Enumeração de usuários via enum4linux - parte 4](./images/Enum_de_usuarios4.png)
-![Enumeração de usuários via enum4linux - parte 5](./images/Enum_de_usuarios5.png)
+![Enumeração de usuários via enum4linux - parte 1](./images/Enum%20de%20usuarios1.png)
+![Enumeração de usuários via enum4linux - parte 2](./images/Enum%20de%20usuarios2.png)
+![Enumeração de usuários via enum4linux - parte 3](./images/Enum%20de%20usuarios3.png)
+![Enumeração de usuários via enum4linux - parte 4](./images/Enum%20de%20usuarios4.png)
+![Enumeração de usuários via enum4linux - parte 5](./images/Enum%20de%20usuarios5.png)
 
 ---
 
@@ -146,11 +147,11 @@ echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 
-![Criação da wordlist de usuários (users.txt)](./images/Criacao_de_usuarios_pra_teste.png)
-![Criação da wordlist de senhas (pass.txt)](./images/Criacao_de_senhas_pra_teste.png)
+![Criação da wordlist de usuários (users.txt)](./images/Criação%20de%20usuarios%20pra%20teste.png)
+![Criação da wordlist de senhas (pass.txt)](./images/Criação%20de%20senhas%20pra%20teste.png)
 
-- [`users.txt`](./users.txt) — usuários a serem testados;
-- [`pass.txt`](./pass.txt) — senhas a serem testadas.
+- [`users.txt`](./Wordlists/users.txt) — usuários a serem testados;
+- [`pass.txt`](./Wordlists/pass.txt) — senhas a serem testadas.
 
 ```bash
 medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 1 -f -O ftp-medusa.txt
@@ -166,7 +167,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 1 -f -O ftp-medusa.t
 | `-f`      | Interrompe o teste assim que encontra uma credencial válida |
 | `-O`      | Salva o resultado no arquivo informado |
 
-**Resultado** ([`ftp-medusa.txt`](./ftp-medusa.txt)):
+**Resultado** ([`ftp-medusa.txt`](./Results/ftp-medusa.txt)):
 
 ```
 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
@@ -174,7 +175,7 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 O Medusa testou as combinações da wordlist até encontrar a credencial válida `msfadmin:msfadmin`.
 
-![Ataque de força bruta em FTP com Medusa](./images/Ataque_de_forca_bruta_em_FTP.png)
+![Ataque de força bruta em FTP com Medusa](./images/Ataque_de_força_bruta_em_FTP.png)
 
 ---
 
@@ -200,15 +201,15 @@ medusa -h 192.168.56.101 -U users.txt -p msfadmin -M ftp -t 1 -f -O ftp-spraying
 | `-f`           | Interrompe ao encontrar uma combinação válida |
 | `-O`           | Salva o resultado |
 
-Usuários testados ([`users.txt`](./users.txt)): `user`, `msfadmin`, `admin`, `root` — cada um combinado com a senha `msfadmin`.
+Usuários testados ([`users.txt`](./Wordlists/users.txt)): `user`, `msfadmin`, `admin`, `root` — cada um combinado com a senha `msfadmin`.
 
-**Resultado** ([`ftp-spraying.txt`](./ftp-spraying.txt)):
+**Resultado** ([`ftp-spraying.txt`](./Results/ftp-spraying.txt)):
 
 ```
 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
 ```
 
-![Password Spraying com Medusa em FTP](./images/Password_Spraying.png)
+![Password Spraying com Medusa em FTP](./images/Password%20Spraying.png)
 
 ---
 
@@ -236,8 +237,8 @@ A mensagem **"Login failed"** confirmou que a tentativa de autenticação não f
 
 > `http://` indica que a conexão não utiliza criptografia (sem HTTPS), o que expõe os dados do formulário, incluindo credenciais, em texto claro na rede.
 
-![Tela de login do DVWA após tentativa sem sucesso](./images/Site_DVWA_aberto.png)
-![Requisições HTTP da tentativa de login no DVWA, analisadas na aba Rede do navegador](./images/Site_DVWA_com_tentativa_de_login.png)
+![Tela de login do DVWA após tentativa sem sucesso](./images/Site%20DVWA%20aberto.png)
+![Requisições HTTP da tentativa de login no DVWA, analisadas na aba Rede do navegador](./images/Site%20DVWA%20com%20tentativa%20de%20login.png)
 
 ---
 
@@ -262,27 +263,29 @@ A partir dos testes realizados, as principais recomendações de defesa identifi
 ```
 .
 ├── README.md
-├── reconhecimento.txt
-├── users.txt
-├── pass.txt
-├── ftp-medusa.txt
-├── ftp-spraying.txt
+├── Results/
+│   ├── reconhecimento.txt
+│   ├── ftp-medusa.txt
+│   └── ftp-spraying.txt
+├── Wordlists/
+│   ├── users.txt
+│   └── pass.txt
 └── images/
-    ├── Screenshot_com_tudo_funcionando_e_conectado.png
-    ├── Usando_o_Nmap_no_Kali_Linux.png
-    ├── Portas_abertas_no_SMB.png
-    ├── Enumerar_compartilhamentos_SMB.png
-    ├── Enum_de_usuarios1.png
-    ├── Enum_de_usuarios2.png
-    ├── Enum_de_usuarios3.png
-    ├── Enum_de_usuarios4.png
-    ├── Enum_de_usuarios5.png
-    ├── Criacao_de_usuarios_pra_teste.png
-    ├── Criacao_de_senhas_pra_teste.png
-    ├── Ataque_de_forca_bruta_em_FTP.png
-    ├── Password_Spraying.png
-    ├── Site_DVWA_aberto.png
-    └── Site_DVWA_com_tentativa_de_login.png
+    ├── Screenshot com tudo funcionando e conectado.png
+    ├── Usando o Nmap no Kali Linux.png
+    ├── Portas abertas no SMB.png
+    ├── Enumerar compartilhamentos SMB.png
+    ├── Enum de usuarios1.png
+    ├── Enum de usuarios2.png
+    ├── Enum de usuarios3.png
+    ├── Enum de usuarios4.png
+    ├── Enum de usuarios5.png
+    ├── Criação de usuarios pra teste.png
+    ├── Criação de senhas pra teste.png
+    ├── Ataque_de_força_bruta_em_FTP.png
+    ├── Password Spraying.png
+    ├── Site DVWA aberto.png
+    └── Site DVWA com tentativa de login.png
 ```
 
 ---
