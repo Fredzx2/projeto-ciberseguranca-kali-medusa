@@ -219,7 +219,7 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 [![Password Spraying com Medusa em FTP](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Password%20Spraying.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Password%20Spraying.png)
 
-📝 Anotações: [Password Spraying em SMB.txt](Password%20Spraying%20em%20SMB.txt)
+📝 Anotações: [Password Spraying em FTP.txt](Password%20Spraying%20em%20FTP.txt)
 
 ---
 
@@ -249,7 +249,7 @@ A mensagem **"Login failed"** confirmou que a tentativa de autenticação não f
 
 [![Tela de login do DVWA após tentativa sem sucesso](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Site%20DVWA%20aberto.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Site%20DVWA%20aberto.png) [![Requisições HTTP da tentativa de login no DVWA, analisadas na aba Rede do navegador](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Site%20DVWA%20com%20tentativa%20de%20login.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Site%20DVWA%20com%20tentativa%20de%20login.png)
 
-📝 Anotações: [Automação de tentativas em formulário web (DVWA).txt](Automa%C3%A7%C3%A3o%20de%20tentativas%20em%20formul%C3%A1rio%20web%20%28DVWA%29.txt)
+📝 Anotações: [Analise de login no DVWA.txt](Analise%20de%20login%20no%20DVWA.txt)
 
 ---
 
@@ -283,8 +283,8 @@ Além dos resultados em `Results/`, o repositório contém as anotações de cad
 | Compartilhamentos SMB | [Enumeração compartilhamentos SMB](Enumera%C3%A7%C3%A3o%20compartilhamentos%20SMB.txt) |
 | Usuários              | [Enumeração de usuários](Enumera%C3%A7%C3%A3o%20de%20usu%C3%A1rios.txt) |
 | Força bruta FTP       | [Ataque de força bruta em FTP](Ataque%20de%20for%C3%A7a%20bruta%20em%20FTP.txt) |
-| Password Spraying     | [Password Spraying em SMB](Password%20Spraying%20em%20SMB.txt) |
-| Formulário web (DVWA) | [Automação de tentativas em formulário web (DVWA)](Automa%C3%A7%C3%A3o%20de%20tentativas%20em%20formul%C3%A1rio%20web%20%28DVWA%29.txt) |
+| Password Spraying     | [Password Spraying em FTP](Password%20Spraying%20em%20FTP.txt) |
+| Formulário web (DVWA) | [Análise de login no DVWA](Analise%20de%20login%20no%20DVWA.txt) |
 | Defesa                | [Mitigação](Mitiga%C3%A7%C3%A3o.txt) |
 
 ---
@@ -295,11 +295,11 @@ Além dos resultados em `Results/`, o repositório contém as anotações de cad
 .
 ├── README.md
 ├── Ataque de força bruta em FTP.txt
-├── Automação de tentativas em formulário web (DVWA).txt
+├── Analise de login no DVWA.txt
 ├── Enumeração compartilhamentos SMB.txt
 ├── Enumeração de usuários.txt
 ├── Mitigação.txt
-├── Password Spraying em SMB.txt
+├── Password Spraying em FTP.txt
 ├── Portas abertas em SMB.txt
 ├── Screenshot com tudo funcionando e conectado.txt
 ├── Usando NMap.txt
