@@ -125,6 +125,8 @@ smbclient -L //192.168.56.101 -N
 
 [![Compartilhamentos SMB listados via smbclient](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enumerar%20compartilhamentos%20SMB.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enumerar%20compartilhamentos%20SMB.png)
 
+**Resultado:** o login anônimo (null session) foi aceito e o servidor listou 5 compartilhamentos: `print$` (drivers de impressora), `tmp`, `opt`, `IPC$` e `ADMIN$`. A resposta também mostrou o workgroup `WORKGROUP`, o nome da máquina (`METASPLOITABLE`) e a versão do Samba (3.0.20-Debian). Ou seja, qualquer pessoa na rede consegue ver o que está compartilhado sem informar senha.
+
 📝 Anotações: [Enumeração compartilhamentos SMB.txt](Enumera%C3%A7%C3%A3o%20compartilhamentos%20SMB.txt)
 
 ### Enumeração de usuários
@@ -138,6 +140,8 @@ enum4linux -U 192.168.56.101
 Esse tipo de enumeração pode revelar nomes de contas, informações de usuários, possíveis configurações de exposição e se o servidor permite consultas sem autenticação — um indício claro de má configuração de segurança.
 
 [![Enumeração de usuários via enum4linux - parte 1](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios1.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios1.png) [![Enumeração de usuários via enum4linux - parte 2](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios2.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios2.png) [![Enumeração de usuários via enum4linux - parte 3](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios3.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios3.png) [![Enumeração de usuários via enum4linux - parte 4](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios4.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios4.png) [![Enumeração de usuários via enum4linux - parte 5](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios5.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios5.png)
+
+**Resultado:** o servidor aceitou sessão anônima (usuário e senha vazios) e o `enum4linux` listou **35 contas** sem precisar de autenticação. Entre elas estão contas de usuário como `msfadmin`, `user` e `service`, a conta `root` e várias contas de serviços (`ftp`, `sshd`, `telnetd`, `mysql`, `postgres`, `tomcat55`, entre outras). Os nomes `msfadmin` e `user` são os mesmos usados nas wordlists dos testes de FTP, o que mostra como essa enumeração ajuda a montar listas de usuários para ataques de autenticação.
 
 📝 Anotações: [Enumeração de usuários.txt](Enumera%C3%A7%C3%A3o%20de%20usu%C3%A1rios.txt)
 
