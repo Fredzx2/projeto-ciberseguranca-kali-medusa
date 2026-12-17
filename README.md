@@ -9,21 +9,22 @@ Projeto prático desenvolvido como parte do desafio de código da **DIO**, com o
 ## 📑 Sumário
 
 - [Objetivo](#-objetivo)
-- [Ambiente utilizado](#-ambiente-utilizado)
+- [Ambiente utilizado](#️-ambiente-utilizado)
 - [Reconhecimento inicial](#-reconhecimento-inicial)
-- [Enumeração de serviços SMB](#-enumeração-de-serviços-smb)
-- [Ataque de força bruta em FTP](#-ataque-de-força-bruta-em-ftp)
-- [Password Spraying em FTP](#-password-spraying-em-smbftp)
-- [Automação de tentativas em formulário web (DVWA)](#-automação-de-tentativas-em-formulário-web-dvwa)
-- [Medidas de mitigação](#-medidas-de-mitigação)
-- [Estrutura do repositório](#-estrutura-do-repositório)
+- [Enumeração de serviços SMB](#-enumera%C3%A7%C3%A3o-de-servi%C3%A7os-smb)
+- [Ataque de força bruta em FTP](#-ataque-de-for%C3%A7a-bruta-em-ftp)
+- [Password Spraying em FTP](#-password-spraying-em-ftp)
+- [Análise de autenticação e requisições HTTP no DVWA](#-an%C3%A1lise-de-autentica%C3%A7%C3%A3o-e-requisi%C3%A7%C3%B5es-http-no-dvwa)
+- [Medidas de mitigação](#️-medidas-de-mitiga%C3%A7%C3%A3o)
+- [Anotações do laboratório (.txt)](#-anota%C3%A7%C3%B5es-do-laborat%C3%B3rio-txt)
+- [Estrutura do repositório](#-estrutura-do-reposit%C3%B3rio)
 - [Aprendizados](#-aprendizados)
 
 ---
 
 ## 🎯 Objetivo
 
-Configurar um ambiente de testes com duas máquinas virtuais (Kali Linux e Metasploitable 2) em rede interna, executar ataques simulados de força bruta contra os serviços **FTP**, **SMB** e um formulário de login web (**DVWA**), e documentar todo o processo: comandos utilizados, wordlists, resultados obtidos e recomendações de defesa.
+Configurar um ambiente de testes com duas máquinas virtuais (Kali Linux e Metasploitable 2) em rede interna, executar ataques simulados de força bruta contra o serviço **FTP**, enumerar os serviços **SMB** e analisar o formulário de login web do **DVWA**, documentando todo o processo: comandos utilizados, wordlists, resultados obtidos e recomendações de defesa.
 
 ---
 
@@ -36,7 +37,7 @@ Configurar um ambiente de testes com duas máquinas virtuais (Kali Linux e Metas
 
 Para confirmar que as duas VMs estavam rodando simultaneamente e se comunicando, foi usado no Metasploitable o comando `ip a` para descobrir o endereço IP na interface `eth0` (`192.168.56.101`), e no Kali Linux foi feito um teste de conectividade:
 
-```bash
+```
 ping -c 3 192.168.56.101
 ```
 
@@ -45,7 +46,9 @@ ping -c 3 192.168.56.101
 
 A resposta confirmou que a comunicação entre as duas máquinas estava funcionando corretamente.
 
-![Ambiente com Kali Linux e Metasploitable rodando e conectados](./images/Screenshot%20com%20tudo%20funcionando%20e%20conectado.png)
+[![Ambiente com Kali Linux e Metasploitable rodando e conectados](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Screenshot%20com%20tudo%20funcionando%20e%20conectado.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Screenshot%20com%20tudo%20funcionando%20e%20conectado.png)
+
+📝 Anotações desta etapa: [Screenshot com tudo funcionando e conectado.txt](Screenshot%20com%20tudo%20funcionando%20e%20conectado.txt)
 
 ---
 
@@ -53,22 +56,22 @@ A resposta confirmou que a comunicação entre as duas máquinas estava funciona
 
 O reconhecimento é a etapa inicial de um teste de segurança, usada para mapear a superfície de exposição do alvo e direcionar as análises seguintes. Foi utilizado o **Nmap**, ferramenta de reconhecimento e varredura de portas/serviços.
 
-```bash
+```
 nmap -sV -oN reconhecimento.txt 192.168.56.101
 ```
 
 - `-sV`: identifica a versão dos serviços em execução;
-- `-oN reconhecimento.txt`: salva o resultado em um arquivo de texto ([`reconhecimento.txt`](./Results/reconhecimento.txt));
+- `-oN reconhecimento.txt`: salva o resultado em um arquivo de texto ([`reconhecimento.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Results/reconhecimento.txt));
 - `192.168.56.101`: IP da máquina alvo.
 
 Também foi feita uma varredura direcionada apenas às portas de interesse para este projeto:
 
-```bash
+```
 nmap -sV -p 21,22,80,139,445 192.168.56.101
 ```
 
 | Porta | Serviço |
-|-------|---------|
+| ----- | ------- |
 | 21    | FTP     |
 | 22    | SSH     |
 | 80    | HTTP    |
@@ -76,14 +79,17 @@ nmap -sV -p 21,22,80,139,445 192.168.56.101
 | 445   | SMB     |
 
 Campos retornados pelo Nmap:
+
 - **PORT**: número da porta e protocolo;
 - **STATE**: estado da porta (aberta/fechada);
 - **SERVICE**: serviço associado;
 - **VERSION**: versão do software identificado.
 
-O resultado completo (porta `open` = aceitando conexões) está disponível em [`reconhecimento.txt`](./Results/reconhecimento.txt), revelando diversos serviços vulneráveis típicos do Metasploitable 2 (FTP, Telnet, SMB, RPC, MySQL, entre outros).
+O resultado completo (porta `open` = aceitando conexões) está disponível em [`reconhecimento.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Results/reconhecimento.txt), revelando diversos serviços vulneráveis típicos do Metasploitable 2 (FTP, Telnet, SMB, RPC, MySQL, entre outros).
 
-![Resultado do Nmap nas portas 21, 22, 80, 139 e 445](./images/Usando%20o%20Nmap%20no%20Kali%20Linux.png)
+[![Resultado do Nmap nas portas 21, 22, 80, 139 e 445](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Usando%20o%20Nmap%20no%20Kali%20Linux.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Usando%20o%20Nmap%20no%20Kali%20Linux.png)
+
+📝 Anotações desta etapa: [Usando NMap.txt](Usando%20NMap.txt)
 
 ---
 
@@ -93,20 +99,22 @@ O resultado completo (porta `open` = aceitando conexões) está disponível em [
 
 **SMB (Server Message Block)** é um protocolo usado para compartilhamento de recursos em rede, como arquivos, pastas e impressoras. Suas portas mais comuns são:
 
-| Porta   | Uso                  |
-|---------|----------------------|
-| 139/TCP | SMB sobre NetBIOS    |
+| Porta   | Uso                       |
+| ------- | ------------------------- |
+| 139/TCP | SMB sobre NetBIOS         |
 | 445/TCP | SMB diretamente sobre TCP |
 
 A varredura confirmou as duas portas abertas, rodando **Samba smbd 3.X - 4.X**.
 
-![Portas 139 e 445 abertas no SMB](./images/Portas%20abertas%20no%20SMB.png)
+[![Portas 139 e 445 abertas no SMB](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Portas%20abertas%20no%20SMB.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Portas%20abertas%20no%20SMB.png)
+
+📝 Anotações: [Portas abertas em SMB.txt](Portas%20abertas%20em%20SMB.txt)
 
 ### Compartilhamentos visíveis
 
 Para verificar quais compartilhamentos estão acessíveis sem autenticação:
 
-```bash
+```
 smbclient -L //192.168.56.101 -N
 ```
 
@@ -115,11 +123,13 @@ smbclient -L //192.168.56.101 -N
 - `//IP`: define o servidor SMB alvo;
 - `-N`: tenta a conexão sem solicitar senha (null session).
 
-![Compartilhamentos SMB listados via smbclient](./images/Enumerar%20compartilhamentos%20SMB.png)
+[![Compartilhamentos SMB listados via smbclient](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enumerar%20compartilhamentos%20SMB.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enumerar%20compartilhamentos%20SMB.png)
+
+📝 Anotações: [Enumeração compartilhamentos SMB.txt](Enumera%C3%A7%C3%A3o%20compartilhamentos%20SMB.txt)
 
 ### Enumeração de usuários
 
-```bash
+```
 enum4linux -U 192.168.56.101
 ```
 
@@ -127,11 +137,9 @@ enum4linux -U 192.168.56.101
 
 Esse tipo de enumeração pode revelar nomes de contas, informações de usuários, possíveis configurações de exposição e se o servidor permite consultas sem autenticação — um indício claro de má configuração de segurança.
 
-![Enumeração de usuários via enum4linux - parte 1](./images/Enum%20de%20usuarios1.png)
-![Enumeração de usuários via enum4linux - parte 2](./images/Enum%20de%20usuarios2.png)
-![Enumeração de usuários via enum4linux - parte 3](./images/Enum%20de%20usuarios3.png)
-![Enumeração de usuários via enum4linux - parte 4](./images/Enum%20de%20usuarios4.png)
-![Enumeração de usuários via enum4linux - parte 5](./images/Enum%20de%20usuarios5.png)
+[![Enumeração de usuários via enum4linux - parte 1](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios1.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios1.png) [![Enumeração de usuários via enum4linux - parte 2](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios2.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios2.png) [![Enumeração de usuários via enum4linux - parte 3](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios3.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios3.png) [![Enumeração de usuários via enum4linux - parte 4](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios4.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios4.png) [![Enumeração de usuários via enum4linux - parte 5](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Enum%20de%20usuarios5.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Enum%20de%20usuarios5.png)
+
+📝 Anotações: [Enumeração de usuários.txt](Enumera%C3%A7%C3%A3o%20de%20usu%C3%A1rios.txt)
 
 ---
 
@@ -141,32 +149,31 @@ Foi realizado um ataque de força bruta contra o serviço **FTP (porta 21)** usa
 
 Foram usadas duas wordlists simples, criadas diretamente no terminal:
 
-```bash
+```
 echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 
-![Criação da wordlist de usuários (users.txt)](./images/Criação%20de%20usuarios%20pra%20teste.png)
-![Criação da wordlist de senhas (pass.txt)](./images/Criação%20de%20senhas%20pra%20teste.png)
+[![Criação da wordlist de usuários (users.txt)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Cria%C3%A7%C3%A3o%20de%20usuarios%20pra%20teste.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Cria%C3%A7%C3%A3o%20de%20usuarios%20pra%20teste.png) [![Criação da wordlist de senhas (pass.txt)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Cria%C3%A7%C3%A3o%20de%20senhas%20pra%20teste.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Cria%C3%A7%C3%A3o%20de%20senhas%20pra%20teste.png)
 
-- [`users.txt`](./Wordlists/users.txt) — usuários a serem testados;
-- [`pass.txt`](./Wordlists/pass.txt) — senhas a serem testadas.
+- [`users.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Wordlists/users.txt) — usuários a serem testados;
+- [`pass.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Wordlists/pass.txt) — senhas a serem testadas.
 
-```bash
+```
 medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 1 -f -O ftp-medusa.txt
 ```
 
-| Parâmetro | Significado |
-|-----------|-------------|
-| `-h`      | IP do host alvo |
-| `-U`      | Arquivo com a lista de usuários |
-| `-P`      | Arquivo com a lista de senhas |
-| `-M ftp`  | Módulo/serviço a ser atacado |
-| `-t 1`    | Número de tentativas concorrentes por vez |
+| Parâmetro | Significado                                                 |
+| --------- | ----------------------------------------------------------- |
+| `-h`      | IP do host alvo                                             |
+| `-U`      | Arquivo com a lista de usuários                             |
+| `-P`      | Arquivo com a lista de senhas                               |
+| `-M ftp`  | Módulo/serviço a ser atacado                                |
+| `-t 1`    | Número de tentativas concorrentes por vez                   |
 | `-f`      | Interrompe o teste assim que encontra uma credencial válida |
-| `-O`      | Salva o resultado no arquivo informado |
+| `-O`      | Salva o resultado no arquivo informado                      |
 
-**Resultado** ([`ftp-medusa.txt`](./Results/ftp-medusa.txt)):
+**Resultado** ([`ftp-medusa.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Results/ftp-medusa.txt)):
 
 ```
 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
@@ -174,7 +181,9 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 O Medusa testou as combinações da wordlist até encontrar a credencial válida `msfadmin:msfadmin`.
 
-![Ataque de força bruta em FTP com Medusa](./images/Ataque_de_força_bruta_em_FTP.png)
+[![Ataque de força bruta em FTP com Medusa](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Ataque_de_for%C3%A7a_bruta_em_FTP.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Ataque_de_for%C3%A7a_bruta_em_FTP.png)
+
+📝 Anotações: [Ataque de força bruta em FTP.txt](Ataque%20de%20for%C3%A7a%20bruta%20em%20FTP.txt)
 
 ---
 
@@ -182,33 +191,35 @@ O Medusa testou as combinações da wordlist até encontrar a credencial válida
 
 Diferente da força bruta tradicional, o **Password Spraying** testa **uma única senha** contra **vários usuários**, em vez de testar várias senhas contra um único usuário. Essa técnica é usada para evitar bloqueios de conta por excesso de tentativas e é mais difícil de detectar.
 
-| Técnica            | Lógica |
-|--------------------|--------|
-| Força bruta        | Muitas senhas × um usuário |
-| Password Spraying  | Uma senha × vários usuários |
+| Técnica           | Lógica                      |
+| ----------------- | --------------------------- |
+| Força bruta       | Muitas senhas × um usuário  |
+| Password Spraying | Uma senha × vários usuários |
 
-```bash
+```
 medusa -h 192.168.56.101 -U users.txt -p msfadmin -M ftp -t 1 -f -O ftp-spraying.txt
 ```
 
-| Parâmetro | Significado |
-|-----------|-------------|
-| `-U users.txt` | Usa vários nomes de usuário |
-| `-p msfadmin`  | Usa uma única senha para todos os usuários |
-| `-M ftp`       | Testa o serviço FTP |
-| `-t 1`         | Uma tentativa por vez |
+| Parâmetro      | Significado                                   |
+| -------------- | --------------------------------------------- |
+| `-U users.txt` | Usa vários nomes de usuário                   |
+| `-p msfadmin`  | Usa uma única senha para todos os usuários    |
+| `-M ftp`       | Testa o serviço FTP                           |
+| `-t 1`         | Uma tentativa por vez                         |
 | `-f`           | Interrompe ao encontrar uma combinação válida |
-| `-O`           | Salva o resultado |
+| `-O`           | Salva o resultado                             |
 
-Usuários testados ([`users.txt`](./Wordlists/users.txt)): `user`, `msfadmin`, — cada um combinado com a senha `msfadmin`. Parou o teste quando encontrou sucesso em achar o usuario e a senha valida.
+Usuários da wordlist ([`users.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Wordlists/users.txt)): `user`, `msfadmin`, `admin` e `root`, cada um combinado com a senha `msfadmin`. O teste foi interrompido (`-f`) assim que encontrou uma combinação válida, o que aconteceu com o usuário `msfadmin`.
 
-**Resultado** ([`ftp-spraying.txt`](./Results/ftp-spraying.txt)):
+**Resultado** ([`ftp-spraying.txt`](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/Results/ftp-spraying.txt)):
 
 ```
 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
 ```
 
-![Password Spraying com Medusa em FTP](./images/Password%20Spraying.png)
+[![Password Spraying com Medusa em FTP](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Password%20Spraying.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Password%20Spraying.png)
+
+📝 Anotações: [Password Spraying em SMB.txt](Password%20Spraying%20em%20SMB.txt)
 
 ---
 
@@ -226,18 +237,19 @@ A mensagem **"Login failed"** confirmou que a tentativa de autenticação não f
 
 ### Análise das requisições HTTP
 
-| Código | Método | Recurso | Significado |
-|--------|--------|---------|-------------|
-| 302 | POST | `login.php` | O navegador enviou os dados do formulário (usuário/senha) e o servidor respondeu com um redirecionamento — comportamento típico após uma tentativa de login falha. |
-| 200 | GET | `login.php` | A página de login foi recarregada com sucesso. |
-| 200 | GET | `login.css` | Arquivo CSS responsável pela aparência da página carregado corretamente. |
-| 200 | GET | `login_logo.png` | Logo do DVWA carregado (em cache, sem nova requisição ao servidor). |
-| 404 | GET | `favicon.ico` | O navegador buscou o ícone da aba, mas o servidor não o encontrou. |
+| Código | Método | Recurso          | Significado                                                                                                                                                        |
+| ------ | ------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 302    | POST   | `login.php`      | O navegador enviou os dados do formulário (usuário/senha) e o servidor respondeu com um redirecionamento — comportamento típico após uma tentativa de login falha. |
+| 200    | GET    | `login.php`      | A página de login foi recarregada com sucesso.                                                                                                                     |
+| 200    | GET    | `login.css`      | Arquivo CSS responsável pela aparência da página carregado corretamente.                                                                                           |
+| 200    | GET    | `login_logo.png` | Logo do DVWA carregado (em cache, sem nova requisição ao servidor).                                                                                                |
+| 404    | GET    | `favicon.ico`    | O navegador buscou o ícone da aba, mas o servidor não o encontrou.                                                                                                 |
 
 > `http://` indica que a conexão não utiliza criptografia (sem HTTPS), o que expõe os dados do formulário, incluindo credenciais, em texto claro na rede.
 
-![Tela de login do DVWA após tentativa sem sucesso](./images/Site%20DVWA%20aberto.png)
-![Requisições HTTP da tentativa de login no DVWA, analisadas na aba Rede do navegador](./images/Site%20DVWA%20com%20tentativa%20de%20login.png)
+[![Tela de login do DVWA após tentativa sem sucesso](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Site%20DVWA%20aberto.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Site%20DVWA%20aberto.png) [![Requisições HTTP da tentativa de login no DVWA, analisadas na aba Rede do navegador](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/raw/main/images/Site%20DVWA%20com%20tentativa%20de%20login.png)](https://github.com/Fredzx2/projeto-ciberseguranca-kali-medusa/blob/main/images/Site%20DVWA%20com%20tentativa%20de%20login.png)
+
+📝 Anotações: [Automação de tentativas em formulário web (DVWA).txt](Automa%C3%A7%C3%A3o%20de%20tentativas%20em%20formul%C3%A1rio%20web%20%28DVWA%29.txt)
 
 ---
 
@@ -245,15 +257,35 @@ A mensagem **"Login failed"** confirmou que a tentativa de autenticação não f
 
 A partir dos testes realizados, as principais recomendações de defesa identificadas foram:
 
-- **Senhas fortes e não comuns**: uso de senhas longas, com caracteres variados, evitando padrões previsíveis (como `123456`, `password`, `qwerty`);
-- **Limitação de tentativas de autenticação** (bloqueio temporário ou permanente após X tentativas falhas);
+- **Senhas fortes e não comuns**: uso de senhas longas, com caracteres variados, evitando padrões previsíveis (como `123456`, `password`, `qwerty`) e credenciais padrão (como `msfadmin:msfadmin`);
+- **Limitação de tentativas de autenticação** (bloqueio temporário ou permanente após X tentativas falhas) e *rate limiting*;
+- **Ferramentas de bloqueio automático**, como o *fail2ban*, para banir IPs com muitas falhas de login;
 - **Autenticação multifator (MFA)**;
-- **Proteção contra CSRF** nos formulários web;
-- **Monitoramento de tentativas malsucedidas** (logs e alertas);
+- **Monitoramento de tentativas malsucedidas** (logs e alertas), inclusive para detectar password spraying;
 - **CAPTCHA** em formulários de login, quando apropriado;
 - Uso de **HTTPS** para evitar exposição de credenciais em texto claro;
 - Desabilitar **null sessions** e restringir enumeração anônima em serviços SMB;
 - Manter serviços e versões de software atualizados, evitando versões antigas e conhecidamente vulneráveis (como as encontradas no Metasploitable 2).
+
+📝 Anotações: [Mitigação.txt](Mitiga%C3%A7%C3%A3o.txt)
+
+---
+
+## 📝 Anotações do laboratório (.txt)
+
+Além dos resultados em `Results/`, o repositório contém as anotações de cada etapa, na raiz do projeto:
+
+| Etapa                 | Arquivo |
+| --------------------- | ------- |
+| Ambiente funcionando  | [Screenshot com tudo funcionando e conectado](Screenshot%20com%20tudo%20funcionando%20e%20conectado.txt) |
+| Reconhecimento (Nmap) | [Usando NMap](Usando%20NMap.txt) |
+| Portas SMB            | [Portas abertas em SMB](Portas%20abertas%20em%20SMB.txt) |
+| Compartilhamentos SMB | [Enumeração compartilhamentos SMB](Enumera%C3%A7%C3%A3o%20compartilhamentos%20SMB.txt) |
+| Usuários              | [Enumeração de usuários](Enumera%C3%A7%C3%A3o%20de%20usu%C3%A1rios.txt) |
+| Força bruta FTP       | [Ataque de força bruta em FTP](Ataque%20de%20for%C3%A7a%20bruta%20em%20FTP.txt) |
+| Password Spraying     | [Password Spraying em SMB](Password%20Spraying%20em%20SMB.txt) |
+| Formulário web (DVWA) | [Automação de tentativas em formulário web (DVWA)](Automa%C3%A7%C3%A3o%20de%20tentativas%20em%20formul%C3%A1rio%20web%20%28DVWA%29.txt) |
+| Defesa                | [Mitigação](Mitiga%C3%A7%C3%A3o.txt) |
 
 ---
 
@@ -262,6 +294,15 @@ A partir dos testes realizados, as principais recomendações de defesa identifi
 ```
 .
 ├── README.md
+├── Ataque de força bruta em FTP.txt
+├── Automação de tentativas em formulário web (DVWA).txt
+├── Enumeração compartilhamentos SMB.txt
+├── Enumeração de usuários.txt
+├── Mitigação.txt
+├── Password Spraying em SMB.txt
+├── Portas abertas em SMB.txt
+├── Screenshot com tudo funcionando e conectado.txt
+├── Usando NMap.txt
 ├── Results/
 │   ├── reconhecimento.txt
 │   ├── ftp-medusa.txt
