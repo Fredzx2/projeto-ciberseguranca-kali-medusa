@@ -14,7 +14,7 @@ Projeto prático desenvolvido como parte do desafio de código da **DIO**, com o
 - [Reconhecimento inicial](#-reconhecimento-inicial)
 - [Enumeração de serviços SMB](#-enumeração-de-serviços-smb)
 - [Ataque de força bruta em FTP](#-ataque-de-força-bruta-em-ftp)
-- [Password Spraying em SMB/FTP](#-password-spraying-em-smbftp)
+- [Password Spraying em FTP](#-password-spraying-em-smbftp)
 - [Automação de tentativas em formulário web (DVWA)](#-automação-de-tentativas-em-formulário-web-dvwa)
 - [Medidas de mitigação](#-medidas-de-mitigação)
 - [Estrutura do repositório](#-estrutura-do-repositório)
