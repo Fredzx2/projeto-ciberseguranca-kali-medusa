@@ -213,7 +213,7 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 ---
 
-## 🌐 Automação de tentativas em formulário web (DVWA)
+## 🌐 Análise de autenticação e requisições HTTP no DVWA
 
 O alvo desta etapa foi o formulário de login do **DVWA (Damn Vulnerable Web Application)**, acessado em:
 
