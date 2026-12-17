@@ -201,7 +201,7 @@ medusa -h 192.168.56.101 -U users.txt -p msfadmin -M ftp -t 1 -f -O ftp-spraying
 | `-f`           | Interrompe ao encontrar uma combinação válida |
 | `-O`           | Salva o resultado |
 
-Usuários testados ([`users.txt`](./Wordlists/users.txt)): `user`, `msfadmin`, `admin`, `root` — cada um combinado com a senha `msfadmin`.
+Usuários testados ([`users.txt`](./Wordlists/users.txt)): `user`, `msfadmin`, — cada um combinado com a senha `msfadmin`. Parou o teste quando encontrou sucesso em achar
 
 **Resultado** ([`ftp-spraying.txt`](./Results/ftp-spraying.txt)):
 
