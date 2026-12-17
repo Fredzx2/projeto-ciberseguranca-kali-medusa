@@ -39,6 +39,5 @@ O navegador tentou buscar o pequeno ícone da aba, chamado favicon.ico, mas o se
 Medidas de proteção:
 Limitação de tentativas de autenticação.
 Autenticação multifator.
-Proteção contra CSRF.
 Monitoramento de tentativas malsucedidas.
 CAPTCHA quando apropriado.
