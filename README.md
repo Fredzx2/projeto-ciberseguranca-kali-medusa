@@ -179,7 +179,7 @@ O Medusa testou as combinações da wordlist até encontrar a credencial válida
 
 ---
 
-## 🎯 Password Spraying em SMB/FTP
+## 🎯 Password Spraying em FTP
 
 Diferente da força bruta tradicional, o **Password Spraying** testa **uma única senha** contra **vários usuários**, em vez de testar várias senhas contra um único usuário. Essa técnica é usada para evitar bloqueios de conta por excesso de tentativas e é mais difícil de detectar.
 
